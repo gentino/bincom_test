@@ -1,0 +1,15 @@
+<table>
+    <tr>
+        <th>Party</th>
+        <th>Score</th>
+    </tr>
+    {% for r in results %}
+    <tr>
+        <td>{{ r.party_abbreviation }}</td>
+        <td>{{ r.total }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="2">No results recorded</td>
+    </tr>{% endfor %}
+</table>

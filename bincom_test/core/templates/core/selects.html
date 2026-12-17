@@ -1,0 +1,32 @@
+<label>Local Government</label>
+<select name="lga" id="lga" required>
+  <option value="">Select LGA</option>
+  {% for x in lgas %}
+    <option value="{{ x.lga_id }}">{{ x.lga_name }}</option>
+  {% endfor %}
+</select>
+
+<label>Ward</label>
+<select name="ward" id="ward" required></select>
+
+{% if show_unit %}<label>Polling unit</label>
+  <select name="unit" id="unit" required></select>
+{% endif %}
+{{ wards|json_script:"wards" }}
+{{ units|json_script:"units" }}
+
+<script>
+  const read = id => JSON.parse(document.getElementById(id).textContent);
+  const $ = id => document.getElementById(id);
+  function fill(el, rows, value, label) {
+    if (!el) return;
+    el.replaceChildren(new Option('Select', ''),
+      ...rows.map(r => new Option(r[label] || 'Unnamed', r[value])));
+  }
+  $('lga').onchange = () => {
+    fill($('ward'), read('wards').filter(w => w.lga_id == $('lga').value), 'ward_id', 'ward_name');
+    fill($('unit'), [], '', '');
+  };
+  $('ward').onchange = () => fill($('unit'), read('units').filter(
+    u => u.lga_id == $('lga').value && u.ward_id == $('ward').value), 'uniqueid', 'polling_unit_name');
+</script>

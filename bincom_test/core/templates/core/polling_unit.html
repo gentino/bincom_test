@@ -1,0 +1,11 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h2>Polling unit result</h2>
+<form>
+    {% include "core/selects.html" with show_unit=True %}
+    <button>Show result</button>
+</form>
+{% if chosen %}
+    <h3>{{ chosen.polling_unit_name }}</h3>
+{% include "core/table.html" %}{% endif %}
+{% endblock %}

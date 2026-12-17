@@ -1,0 +1,13 @@
+<!doctype html>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+    body{font-family:sans-serif;max-width:600px;margin:auto;padding:16px}
+    select,input,button{display:block;width:100%;padding:8px;margin:6px 0 14px;box-sizing:border-box}
+    td,th{border:1px solid #ccc;padding:6px 16px}
+</style>
+<nav>
+    <a href="{% url 'unit' %}">Polling unit</a> | 
+    <a href="{% url 'lga' %}">LGA total</a> | 
+    <a href="{% url 'new' %}">New result</a>
+</nav>
+{% block content %}{% endblock %}

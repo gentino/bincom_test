@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h2>New polling unit result</h2>
+<p>{{ error }}{{ success }}</p>
+<form method="post">{% csrf_token %}
+    {% include "core/selects.html" %}
+    <label>Polling unit name</label>
+    <input name="name" maxlength="50" required>
+    <label>Polling unit number</label>
+    <input name="number" maxlength="50" required>
+    <label>Your name</label><input name="user" maxlength="50" required>
+    {% for p in parties %}<label>{{ p }}</label>
+    <input type="number" min="0" name="score_{{ p }}" required>{% endfor %}
+    <button>Save</button>
+</form>
+{% endblock %}

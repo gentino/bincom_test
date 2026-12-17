@@ -1,0 +1,16 @@
+{% extends "core/base.html" %}
+{% block content %}
+<h2>LGA total (summed from polling units)</h2>
+<form>
+  <select name="lga" required>
+    <option value="">Select LGA</option>
+    {% for x in lgas %}
+      <option value="{{ x.lga_id }}">{{ x.lga_name }}</option>
+    {% endfor %}
+  </select>
+  <button>Show total</button>
+</form>
+{% if chosen %}
+    <h3>{{ chosen.lga_name }}</h3>
+{% include "core/table.html" %}{% endif %}
+{% endblock %}
